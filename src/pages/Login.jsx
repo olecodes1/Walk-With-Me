@@ -2,8 +2,6 @@ import { useState } from "react";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import Loading from "../components/common/Loading";
 import { useAuth } from "../context/AuthContext";
-import { DEMO_ACCOUNTS } from "../lib/localBackend";
-import { demoMode } from "../services/backend";
 
 const FEATURES = [
   { icon: "bi-calendar3", text: "365 daily readings through the whole Bible" },
@@ -58,23 +56,6 @@ export default function Login() {
       }
     } catch (err) {
       setError(err?.message || "Something went wrong. Please try again.");
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
-  const handleDemo = async (account) => {
-    setError("");
-    setNotice("");
-    setMode("signin");
-    setEmail(account.email);
-    setPassword(account.password);
-    setSubmitting(true);
-    try {
-      await signIn(account.email, account.password);
-      finish();
-    } catch (err) {
-      setError(err?.message || "Could not sign in to the demo account.");
     } finally {
       setSubmitting(false);
     }
@@ -218,35 +199,6 @@ export default function Login() {
             </button>
           </p>
 
-          {demoMode && (
-            <div className="demo-box mt-4">
-              <div className="d-flex align-items-center gap-2 mb-1">
-                <i className="bi bi-hdd" aria-hidden="true" />
-                <span className="fw-semibold small">Local demo mode</span>
-              </div>
-              <p className="small text-muted-2 mb-2">
-                Accounts and data stay in this browser. Try a sample account:
-              </p>
-              <div className="d-flex gap-2 flex-wrap">
-                <button
-                  type="button"
-                  className="btn btn-soft btn-sm"
-                  onClick={() => handleDemo(DEMO_ACCOUNTS.reader)}
-                  disabled={submitting}
-                >
-                  <i className="bi bi-person me-1" aria-hidden="true" /> Reader demo
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-soft btn-sm"
-                  onClick={() => handleDemo(DEMO_ACCOUNTS.admin)}
-                  disabled={submitting}
-                >
-                  <i className="bi bi-shield-lock me-1" aria-hidden="true" /> Admin demo
-                </button>
-              </div>
-            </div>
-          )}
         </div>
       </section>
     </div>
