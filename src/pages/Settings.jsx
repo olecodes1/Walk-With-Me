@@ -171,7 +171,7 @@ export default function Settings() {
     <>
       <div className="page-heading">
         <p className="eyebrow mb-1">Settings</p>
-        <h1 className="mb-1">Make Selah yours</h1>
+        <h1 className="mb-1">Make Walk With Me yours</h1>
         <p className="lead-text mb-0">
           Choose how the app looks, reads and reminds you. Changes save to your account.
         </p>
@@ -274,7 +274,7 @@ export default function Settings() {
             ))}
           </select>
           <p className="small text-muted-2 mb-0">
-            Used for the “Read online” links. Selah opens the passage on Bible Gateway.
+            Used for the “Read online” links. Walk With Me opens the passage on Bible Gateway.
           </p>
 
           <div className="settings-divider" />
@@ -346,7 +346,7 @@ export default function Settings() {
 
           <p className="small text-muted-2 mb-0 mt-3">
             <i className="bi bi-info-circle me-1" aria-hidden="true" />
-            Reminders appear while Selah is open or installed on this device. The browser asks for
+            Reminders appear while Walk With Me is open or installed on this device. The browser asks for
             permission the first time. For delivery when the app is fully closed, a push service is
             needed.
           </p>

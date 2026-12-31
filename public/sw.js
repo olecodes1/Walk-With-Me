@@ -1,4 +1,4 @@
-/* Selah service worker: handles daily reminders and notification clicks. */
+/* Walk With Me service worker: handles daily reminders and notification clicks. */
 self.addEventListener("install", () => {
   self.skipWaiting();
 });

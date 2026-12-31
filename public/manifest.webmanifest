@@ -1,7 +1,7 @@
 {
-  "name": "Selah — Daily Bible Reading",
-  "short_name": "Selah",
-  "description": "A calm one-year Bible reading plan with daily reflections, prayers and gentle reminders.",
+  "name": "Walk With Me — A daily Bible reading journey",
+  "short_name": "Walk With Me",
+  "description": "Daily bread for the road. A calm one-year Bible reading plan with daily reflections, prayers and gentle reminders.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

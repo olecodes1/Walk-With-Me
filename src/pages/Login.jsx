@@ -26,7 +26,7 @@ export default function Login() {
   const [notice, setNotice] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
-  if (loading) return <Loading fullPage label="Opening Selah…" />;
+  if (loading) return <Loading fullPage label="Opening Walk With Me…" />;
   if (user) return <Navigate to={from === "/login" ? "/" : from} replace />;
 
   const finish = () => navigate(from && from !== "/login" ? from : "/", { replace: true });
@@ -82,15 +82,15 @@ export default function Login() {
 
   return (
     <div className="auth-page">
-      <section className="auth-brand-panel d-none d-lg-flex" aria-label="About Selah">
+      <section className="auth-brand-panel d-none d-lg-flex" aria-label="About Walk With Me">
         <div className="brand brand-on-dark">
           <span className="brand-mark" aria-hidden="true">
-            S
+            W
           </span>
-          <span className="brand-text">Selah</span>
+          <span className="brand-text">Walk With Me</span>
         </div>
         <div className="auth-hero">
-          <p className="eyebrow eyebrow-on-dark">Daily Bible reading</p>
+          <p className="eyebrow eyebrow-on-dark">A daily Bible reading journey</p>
           <h1>Make space for the Word today.</h1>
           <p className="auth-hero-text">
             A calm place to read, reflect and return to Scripture each day. One year, one story, twelve
@@ -105,20 +105,20 @@ export default function Login() {
             ))}
           </ul>
         </div>
-        <p className="auth-footnote mb-0">365 days · 12 months · One story</p>
+        <p className="auth-footnote mb-0">Daily bread for the road.</p>
       </section>
 
       <section className="auth-form-panel">
         <div className="auth-card">
           <div className="brand d-lg-none mb-4">
             <span className="brand-mark" aria-hidden="true">
-              S
+              W
             </span>
-            <span className="brand-text">Selah</span>
+            <span className="brand-text">Walk With Me</span>
           </div>
 
           <p className="eyebrow mb-1">{mode === "signin" ? "Welcome back" : "Begin your year"}</p>
-          <h1 className="h2 mb-2">{mode === "signin" ? "Sign in to Selah" : "Create your account"}</h1>
+          <h1 className="h2 mb-2">{mode === "signin" ? "Sign in to Walk With Me" : "Create your account"}</h1>
           <p className="text-muted-2 mb-4">
             {mode === "signin"
               ? "Pick up where you left off. Your readings and reflections are waiting."
@@ -212,7 +212,7 @@ export default function Login() {
           </form>
 
           <p className="auth-switch small text-muted-2 mt-3 mb-0">
-            {mode === "signin" ? "New to Selah? " : "Already have an account? "}
+            {mode === "signin" ? "New to Walk With Me? " : "Already have an account? "}
             <button type="button" className="link-button" onClick={() => switchMode(mode === "signin" ? "signup" : "signin")}>
               {mode === "signin" ? "Create an account" : "Sign in"}
             </button>

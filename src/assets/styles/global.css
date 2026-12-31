@@ -1,5 +1,5 @@
 /* ============================================================
-   Selah — base styles, theme, layout, forms, buttons
+   Walk With Me — base styles, theme, layout, forms, buttons
    ============================================================ */
 
 :root {
@@ -623,6 +623,13 @@ code {
   font-size: 1.45rem;
   font-weight: 700;
   letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+@media (max-width: 575.98px) {
+  .brand-text {
+    font-size: 1.15rem;
+  }
 }
 
 .brand-on-dark {

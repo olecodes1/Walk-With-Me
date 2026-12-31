@@ -1,5 +1,5 @@
 /**
- * Selah 365 reading plan.
+ * Walk With Me 365 reading plan.
  * Day 1 is 1 January and day 365 is 31 December. Each month also has a short
  * theme sentence ("header") that is shown in the app.
  * Change the plan here. Every view in the app reads from this module.
@@ -461,7 +461,7 @@ const RAW_MONTHS = [
 
 export const PLAN_META = {
   id: "selah-365",
-  name: "Selah 365",
+  name: "Walk With Me 365",
   description:
     "One year through the whole Bible in 365 daily readings. Twelve monthly themes keep the big story in view.",
   sourceUrl: PLAN_SOURCE_URL,

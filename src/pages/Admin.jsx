@@ -110,7 +110,7 @@ export default function Admin() {
             </a>
           }
         >
-          This area is for Selah administrators. Ask an admin to give your account the admin role if you
+          This area is for Walk With Me administrators. Ask an admin to give your account the admin role if you
           need access.
         </EmptyState>
       </div>

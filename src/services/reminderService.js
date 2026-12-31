@@ -23,7 +23,7 @@ async function getRegistration() {
   }
 }
 
-export async function showSelahNotification(title, options = {}) {
+export async function showAppNotification(title, options = {}) {
   if (notificationPermission() !== "granted") return false;
   const registration = await getRegistration();
   if (registration?.showNotification) {
@@ -46,8 +46,8 @@ export async function sendTestNotification() {
   if (notificationPermission() !== "granted") {
     throw new Error("Allow notifications in your browser first.");
   }
-  const shown = await showSelahNotification("Selah reminders are on", {
-    body: "This is a test. You will get one gentle reminder each day at your chosen time.",
+  const shown = await showAppNotification("Walk With Me reminders are on", {
+    body: "Daily bread for the road. This is a test. You will get one gentle reminder each day at your chosen time.",
     tag: "selah-test",
   });
   if (!shown) throw new Error("The browser did not show the notification.");

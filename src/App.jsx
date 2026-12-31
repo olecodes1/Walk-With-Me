@@ -16,7 +16,7 @@ import Settings from "./pages/Settings";
 function ProtectedRoute() {
   const { user, loading } = useAuth();
   const location = useLocation();
-  if (loading) return <Loading fullPage label="Opening Selah…" />;
+  if (loading) return <Loading fullPage label="Opening Walk With Me…" />;
   if (!user) return <Navigate to="/login" replace state={{ from: location }} />;
   return <Outlet />;
 }

@@ -15,7 +15,7 @@ const LINKS = [
 ];
 
 function initialsOf(user) {
-  const source = (user.name || user.email || "S").trim();
+  const source = (user.name || user.email || "W").trim();
   return source
     .split(/\s+/)
     .map((part) => part[0])
@@ -55,11 +55,11 @@ export default function Navbar() {
   return (
     <header className="app-header">
       <div className="container-xxl px-3 px-lg-4 d-flex align-items-center gap-2 gap-lg-3 app-header-inner">
-        <Link to="/" className="brand" aria-label="Selah home">
+        <Link to="/" className="brand" aria-label="Walk With Me home">
           <span className="brand-mark" aria-hidden="true">
-            S
+            W
           </span>
-          <span className="brand-text">Selah</span>
+          <span className="brand-text">Walk With Me</span>
         </Link>
 
         {demoMode && (

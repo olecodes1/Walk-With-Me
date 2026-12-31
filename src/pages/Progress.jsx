@@ -59,7 +59,7 @@ export default function Progress() {
               </button>
             }
           >
-            Choose a start date and Selah will track every reading day with you.
+            Choose a start date and Walk With Me will track every reading day with you.
           </EmptyState>
         </div>
       ) : (
