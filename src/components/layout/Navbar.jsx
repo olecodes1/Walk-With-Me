@@ -3,7 +3,6 @@ import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { useData } from "../../context/DataContext";
 import { useTheme } from "../../context/ThemeContext";
-import { demoMode } from "../../services/backend";
 
 const LINKS = [
   { to: "/", label: "Today", end: true },
@@ -61,12 +60,6 @@ export default function Navbar() {
           </span>
           <span className="brand-text">Walk With Me</span>
         </Link>
-
-        {demoMode && (
-          <span className="demo-pill d-none d-md-inline-flex" title="Demo mode: accounts and data stay in this browser.">
-            <i className="bi bi-hdd" aria-hidden="true" /> Demo
-          </span>
-        )}
 
         <nav className="desktop-nav mx-auto" aria-label="Main navigation">
           {links.map((link) => (
