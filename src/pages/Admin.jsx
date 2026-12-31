@@ -5,7 +5,7 @@ import Loading from "../components/common/Loading";
 import ProgressBar from "../components/common/ProgressBar";
 import { useAuth } from "../context/AuthContext";
 import { PLAN_DAYS, PLAN_META, PLAN_MONTHS } from "../data/readingPlan";
-import { demoMode, getAdminData, setUserRole } from "../services/backend";
+import { getAdminData, setUserRole } from "../services/backend";
 import { formatShortDate } from "../utils/dateUtils";
 import { startModeLabel } from "../utils/scheduleUtils";
 
@@ -150,13 +150,6 @@ export default function Admin() {
           {loading ? "Refreshing…" : "Refresh"}
         </button>
       </div>
-
-      {demoMode && (
-        <p className="small text-muted-2 mb-3">
-          <i className="bi bi-hdd me-1" aria-hidden="true" />
-          Local demo mode: these readers come from accounts stored in this browser.
-        </p>
-      )}
 
       {error && (
         <div className="alert alert-danger d-flex flex-wrap align-items-center justify-content-between gap-2" role="alert">

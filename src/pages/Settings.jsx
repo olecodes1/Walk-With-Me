@@ -4,7 +4,6 @@ import Loading from "../components/common/Loading";
 import StartPlanModal from "../components/plan/StartPlanModal";
 import { useAuth } from "../context/AuthContext";
 import { useData } from "../context/DataContext";
-import { demoMode } from "../services/backend";
 import {
   notificationPermission,
   requestNotificationPermission,
@@ -176,13 +175,6 @@ export default function Settings() {
           Choose how the app looks, reads and reminds you. Changes save to your account.
         </p>
       </div>
-
-      {demoMode && (
-        <p className="small text-muted-2 mb-3">
-          <i className="bi bi-hdd me-1" aria-hidden="true" />
-          Local demo mode: your settings, readings and reflections stay in this browser.
-        </p>
-      )}
 
       {prefError && (
         <div className="alert alert-danger py-2 small" role="alert">
