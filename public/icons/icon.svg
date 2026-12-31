@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Selah">
+  <defs>
+    <linearGradient id="selahBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#214a37"/>
+      <stop offset="1" stop-color="#3b7d5e"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#selahBg)"/>
+  <path d="M256 136c-40-28-92-32-132-21v252c40-11 92-7 132 23z" fill="#f6f1e7"/>
+  <path d="M256 136c40-28 92-32 132-21v252c-40-11-92-7-132 23z" fill="#ece2d0"/>
+  <path d="M256 138v250" stroke="#2f6b4f" stroke-width="10" stroke-linecap="round" opacity=".5"/>
+  <path d="M158 214c24-5 48-4 70 4M158 256c24-5 48-4 70 4M158 298c24-5 48-4 70 4" fill="none" stroke="#9db7a6" stroke-width="8" stroke-linecap="round"/>
+  <path d="M286 214c24-8 48-9 70-4M286 256c24-8 48-9 70-4M286 298c24-8 48-9 70-4" fill="none" stroke="#c2ac8c" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="256" cy="130" r="15" fill="#c99855"/>
+</svg>
