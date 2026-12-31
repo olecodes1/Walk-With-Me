@@ -11,7 +11,7 @@ import {
   sendTestNotification,
 } from "../services/reminderService";
 import { formatShortDate } from "../utils/dateUtils";
-import { TRANSLATIONS } from "../utils/preferences";
+import { READING_SITES, TRANSLATIONS, readingSiteName } from "../utils/preferences";
 import { enrollmentEndDate, startModeLabel } from "../utils/scheduleUtils";
 
 const THEME_OPTIONS = [
@@ -274,7 +274,29 @@ export default function Settings() {
             ))}
           </select>
           <p className="small text-muted-2 mb-0">
-            Used for the “Read online” links. Walk With Me opens the passage on Bible Gateway.
+            Used for the “Read online” links. You can also change it the first time you tap “Read online”.
+          </p>
+
+          <label htmlFor="settings-reading-site" className="form-label small fw-semibold mt-3">
+            Where do you read the Bible?
+          </label>
+          <select
+            id="settings-reading-site"
+            className="form-select mb-1"
+            value={preferences.readingSite || ""}
+            onChange={(event) => handlePref({ readingSite: event.target.value })}
+          >
+            <option value="">Ask me when I tap “Read online”</option>
+            {READING_SITES.map((site) => (
+              <option key={site.id} value={site.id}>
+                {site.name}
+              </option>
+            ))}
+          </select>
+          <p className="small text-muted-2 mb-0">
+            {readingSiteName(preferences.readingSite)
+              ? `Online readings open on ${readingSiteName(preferences.readingSite)}.`
+              : "You will choose a website or app the first time you tap “Read online”."}
           </p>
 
           <div className="settings-divider" />

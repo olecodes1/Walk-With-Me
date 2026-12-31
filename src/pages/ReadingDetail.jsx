@@ -4,18 +4,16 @@ import EmptyState from "../components/common/EmptyState";
 import Loading from "../components/common/Loading";
 import StatusBadge from "../components/common/StatusBadge";
 import StartPlanModal from "../components/plan/StartPlanModal";
+import BibleSiteModal from "../components/reading/BibleSiteModal";
 import { useData } from "../context/DataContext";
 import { getPlanDay, getPlanMonth } from "../data/readingPlan";
+import { reflectionPromptsForDay } from "../data/reflectionPrompts";
 import { formatLongDate, formatPlanDate, formatShortDate } from "../utils/dateUtils";
-import { bibleGatewayUrl, translationName } from "../utils/preferences";
+import { readingSiteName, readingSiteUrl, translationName } from "../utils/preferences";
 import { dayStatusFromProgress, passageKey } from "../utils/progressUtils";
 import { scheduleByDayNumber } from "../utils/scheduleUtils";
 
-const PROMPTS = [
-  "What does this passage show about God?",
-  "What does it show about people?",
-  "What is one thing you will carry into today?",
-];
+const SITE_SHORT_NAMES = { youversion: "YouVersion", biblegateway: "Bible Gateway" };
 
 export default function ReadingDetail() {
   const { dayNumber } = useParams();
@@ -27,6 +25,7 @@ export default function ReadingDetail() {
     dataLoading,
     dataReady,
     refresh,
+    updatePreferences,
     saveEntry,
     removeEntry,
     setPassageStatus,
@@ -37,6 +36,7 @@ export default function ReadingDetail() {
   const [busyKey, setBusyKey] = useState("");
   const [actionError, setActionError] = useState("");
   const [modalOpen, setModalOpen] = useState(false);
+  const [sitePromptRef, setSitePromptRef] = useState("");
 
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
@@ -48,6 +48,8 @@ export default function ReadingDetail() {
     () => (planDay ? journal.find((entry) => entry.planDay === planDay.dayNumber) || null : null),
     [journal, planDay]
   );
+
+  const prompts = useMemo(() => reflectionPromptsForDay(planDay), [planDay]);
 
   const scheduledDate = useMemo(() => {
     if (!enrollment || !planDay) return null;
@@ -178,6 +180,17 @@ export default function ReadingDetail() {
     }
   };
 
+  const chosenSite = readingSiteName(preferences.readingSite) ? preferences.readingSite : "";
+  const chosenSiteName = SITE_SHORT_NAMES[chosenSite] || "Bible Gateway";
+
+  const handleSiteSelect = (siteId) => {
+    const reference = sitePromptRef;
+    setSitePromptRef("");
+    // Open the page first, inside the click, so the browser does not block it.
+    window.open(readingSiteUrl(siteId, reference, preferences.preferredTranslation), "_blank", "noopener,noreferrer");
+    updatePreferences({ readingSite: siteId }).catch(() => {});
+  };
+
   const handleDeleteEntry = async () => {
     if (!existingEntry) return;
     if (!window.confirm("Delete this reflection? This cannot be undone.")) return;
@@ -249,14 +262,28 @@ export default function ReadingDetail() {
                     </span>
                     <span className="passage-ref">{reference.reference}</span>
                     <span className="passage-actions">
-                      <a
-                        className="link-online"
-                        href={bibleGatewayUrl(reference.reference, preferences.preferredTranslation)}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        Read online <i className="bi bi-box-arrow-up-right" aria-hidden="true" />
-                      </a>
+                      {chosenSite ? (
+                        <a
+                          className="link-online"
+                          href={readingSiteUrl(
+                            chosenSite,
+                            reference.reference,
+                            preferences.preferredTranslation
+                          )}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          Read on {chosenSiteName} <i className="bi bi-box-arrow-up-right" aria-hidden="true" />
+                        </a>
+                      ) : (
+                        <button
+                          type="button"
+                          className="link-online link-online-btn"
+                          onClick={() => setSitePromptRef(reference.reference)}
+                        >
+                          Read online <i className="bi bi-box-arrow-up-right" aria-hidden="true" />
+                        </button>
+                      )}
                       {enrollment ? (
                         <button
                           type="button"
@@ -281,7 +308,9 @@ export default function ReadingDetail() {
               <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-3 pt-3 border-top-selah">
                 <span className="small text-muted-2">
                   <i className="bi bi-info-circle me-1" aria-hidden="true" />
-                  Online readings open in {translationName(preferences.preferredTranslation)}. Change this in Settings.
+                  {chosenSite
+                    ? `Readings open on ${readingSiteName(chosenSite)} in ${translationName(preferences.preferredTranslation)}. Change this in Settings.`
+                    : "Choose a Bible website or app for your online readings. You can change it in Settings."}
                 </span>
                 {dayDone ? (
                   <button
@@ -408,8 +437,9 @@ export default function ReadingDetail() {
           <section className="selah-card mb-4">
             <p className="eyebrow mb-1">Reflection prompts</p>
             <h2 className="h6 mb-3">Questions to sit with</h2>
+            <p className="small text-muted-2 mb-2">For {referenceText}</p>
             <ol className="prompt-list mb-0 ps-3">
-              {PROMPTS.map((prompt) => (
+              {prompts.map((prompt) => (
                 <li key={prompt}>{prompt}</li>
               ))}
             </ol>
@@ -425,6 +455,12 @@ export default function ReadingDetail() {
       </div>
 
       <StartPlanModal open={modalOpen} onClose={() => setModalOpen(false)} currentEnrollment={enrollment} />
+      <BibleSiteModal
+        open={Boolean(sitePromptRef)}
+        reference={sitePromptRef}
+        onSelect={handleSiteSelect}
+        onClose={() => setSitePromptRef("")}
+      />
     </>
   );
 }

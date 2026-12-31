@@ -19,6 +19,7 @@ import {
   calendarMonthStats,
   calculateStreak,
   dayStatusFromProgress,
+  streakIsHot,
   summarizeProgress,
 } from "../utils/progressUtils";
 import {
@@ -254,8 +255,17 @@ export default function Dashboard() {
                 <span className="big-percent">{summary.percentage}%</span>
               </div>
               <ProgressBar value={summary.percentage} label="Yearly progress" />
+              {streakIsHot(streak) && (
+                <p className="small streak-hot-text mb-0 mt-2">
+                  <i className="bi bi-fire streak-flame me-1" aria-hidden="true" />
+                  Your streak is glowing. Keep going, one day at a time.
+                </p>
+              )}
               <div className="d-flex flex-wrap gap-3 mt-3 small text-muted-2">
-                <span>
+                <span className={streakIsHot(streak) ? "streak-hot-text" : ""}>
+                  {streakIsHot(streak) && (
+                    <i className="bi bi-fire streak-flame me-1" aria-hidden="true" />
+                  )}
                   <strong className="text-strong">{streak}</strong> day streak
                 </span>
                 <span>

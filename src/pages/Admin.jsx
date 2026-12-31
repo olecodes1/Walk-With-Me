@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import EmptyState from "../components/common/EmptyState";
 import Loading from "../components/common/Loading";
 import ProgressBar from "../components/common/ProgressBar";
@@ -15,7 +16,7 @@ const TABS = [
 ];
 
 function initialsOf(row) {
-  const source = (row.name || row.email || "S").trim();
+  const source = (row.name || row.email || "W").trim();
   return source
     .split(/\s+/)
     .map((part) => part[0])
@@ -105,9 +106,9 @@ export default function Admin() {
           icon="bi-shield-lock"
           title="Admin access only"
           action={
-            <a href="/" className="btn btn-selah">
+            <Link to="/" className="btn btn-selah">
               Back to today
-            </a>
+            </Link>
           }
         >
           This area is for Walk With Me administrators. Ask an admin to give your account the admin role if you

@@ -6,7 +6,7 @@ import StartPlanModal from "../components/plan/StartPlanModal";
 import MonthlyChart from "../components/progress/MonthlyChart";
 import { useData } from "../context/DataContext";
 import { formatShortDate, todayISO } from "../utils/dateUtils";
-import { calculateStreak, summarizeProgress } from "../utils/progressUtils";
+import { calculateStreak, streakIsHot, summarizeProgress } from "../utils/progressUtils";
 import { enrollmentEndDate, startModeLabel } from "../utils/scheduleUtils";
 
 export default function Progress() {
@@ -101,12 +101,14 @@ export default function Progress() {
               <div className="stat-value">{summary.byStatus.not_started}</div>
               <div className="stat-label">Not started</div>
             </div>
-            <div className="selah-card stat-card">
-              <span className="stat-icon" aria-hidden="true">
-                <i className="bi bi-fire" />
+            <div className={`selah-card stat-card ${streakIsHot(streak) ? "streak-hot-card" : ""}`}>
+              <span className={`stat-icon ${streakIsHot(streak) ? "streak-hot-icon" : ""}`} aria-hidden="true">
+                <i className={`bi bi-fire ${streakIsHot(streak) ? "streak-flame" : ""}`} />
               </span>
               <div className="stat-value">{streak}</div>
-              <div className="stat-label">Day streak</div>
+              <div className="stat-label">
+                Day streak{streakIsHot(streak) ? " · on fire" : ""}
+              </div>
             </div>
           </div>
 

@@ -1788,3 +1788,67 @@ a.reading-row:hover {
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------------------------- streak flame ---------------------------- */
+
+.link-online-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+@keyframes flameGlow {
+  0%,
+  100% {
+    text-shadow: 0 0 4px rgba(249, 115, 22, 0.55);
+    transform: scale(1);
+  }
+  50% {
+    text-shadow: 0 0 12px rgba(249, 115, 22, 0.95), 0 0 22px rgba(251, 191, 36, 0.55);
+    transform: scale(1.12);
+  }
+}
+
+@keyframes flameCardGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.25), 0 0 14px rgba(249, 115, 22, 0.18);
+  }
+  50% {
+    box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.45), 0 0 26px rgba(251, 191, 36, 0.32);
+  }
+}
+
+.streak-flame {
+  display: inline-block;
+  color: #f97316;
+  animation: flameGlow 1.8s ease-in-out infinite;
+}
+
+.streak-hot-text {
+  color: #b45309;
+}
+
+.streak-hot-card {
+  animation: flameCardGlow 2.4s ease-in-out infinite;
+}
+
+.streak-hot-icon {
+  background: rgba(249, 115, 22, 0.16);
+  color: #f97316;
+}
+
+[data-bs-theme="dark"] .streak-hot-text {
+  color: #fbbf24;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .streak-flame,
+  .streak-hot-card {
+    animation: none;
+  }
+  .streak-flame {
+    text-shadow: 0 0 8px rgba(249, 115, 22, 0.85);
+  }
+}

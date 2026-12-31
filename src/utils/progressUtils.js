@@ -21,6 +21,13 @@ export function dayStatusFromProgress(planDay, progressMap) {
   return { status: "not_started", completed: 0, total };
 }
 
+/** A streak of this many days or more earns a glowing flame. */
+export const HOT_STREAK_DAYS = 3;
+
+export function streakIsHot(streak) {
+  return streak >= HOT_STREAK_DAYS;
+}
+
 export function dayStatusLabel(status) {
   if (status === "completed") return "Completed";
   if (status === "in_progress") return "In progress";

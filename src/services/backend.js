@@ -120,6 +120,7 @@ function mapPreferences(row) {
   return {
     theme: row.theme || defaults.theme,
     preferredTranslation: row.preferred_translation || defaults.preferredTranslation,
+    readingSite: row.reading_site || defaults.readingSite,
     timezone: row.timezone || defaults.timezone,
     reminderEnabled: Boolean(row.reminder_enabled),
     reminderTime: String(row.reminder_time || defaults.reminderTime).slice(0, 5),
@@ -195,16 +196,26 @@ export async function savePreferences(userId, prefs) {
     user_id: userId,
     theme: prefs.theme,
     preferred_translation: prefs.preferredTranslation,
+    reading_site: prefs.readingSite || "",
     timezone: prefs.timezone,
     reminder_enabled: prefs.reminderEnabled,
     reminder_time: prefs.reminderTime,
     updated_at: new Date().toISOString(),
   };
-  const { data, error } = await supabase
+  let { data, error } = await supabase
     .from("user_preferences")
     .upsert(row, { onConflict: "user_id" })
     .select("*")
     .single();
+  if (error && (error.code === "42703" || error.code === "PGRST204")) {
+    // The reading_site column (migration 003) is not in the database yet.
+    const { reading_site: _omit, ...legacyRow } = row;
+    ({ data, error } = await supabase
+      .from("user_preferences")
+      .upsert(legacyRow, { onConflict: "user_id" })
+      .select("*")
+      .single());
+  }
   if (error) fail(error);
   return mapPreferences(data);
 }
