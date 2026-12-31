@@ -1,4 +1,5 @@
 import crypto from "node:crypto";
+import fs from "node:fs";
 import express from "express";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -339,15 +340,49 @@ app.patch("/api/admin/users/:id/role", async (req, res) => {
   }
 });
 
+// ---------- unknown API routes ----------
+
+app.use("/api", (req, res) => bad(res, 404, "Not found."));
+
 // ---------- static + spa fallback ----------
 
 const distDir = path.resolve(__dirname, "..", "dist");
-app.use(express.static(distDir));
-app.use((req, res) => {
-  res.sendFile(path.join(distDir, "index.html"));
+const indexHtml = path.join(distDir, "index.html");
+const hasBuild = fs.existsSync(indexHtml);
+
+if (hasBuild) {
+  app.use(express.static(distDir));
+  app.use((req, res, next) => {
+    if (req.method !== "GET" && req.method !== "HEAD") return next();
+    res.sendFile(indexHtml, (err) => {
+      if (err && !res.headersSent) res.status(404).send("Page not found.");
+    });
+  });
+} else {
+  app.use((req, res) => {
+    res.status(404).json({
+      error: "No built app found. Use npm run dev for development, or run npm run build first.",
+    });
+  });
+}
+
+// ---------- error handler ----------
+
+app.use((err, req, res, _next) => {
+  console.error("Unhandled request error:", err);
+  if (res.headersSent) return;
+  if (req.path.startsWith("/api")) return bad(res, 500, "Something went wrong. Please try again.");
+  res.status(500).send("Something went wrong.");
 });
 
 const PORT = process.env.API_PORT || 8787;
-app.listen(PORT, "127.0.0.1", () => {
+const server = app.listen(PORT, "127.0.0.1", () => {
   console.log(`Walk With Me API listening on http://127.0.0.1:${PORT}`);
+});
+server.on("error", (err) => {
+  if (err.code === "EADDRINUSE") {
+    console.error(`Port ${PORT} is already in use. Stop the other server or set API_PORT in .env.local.`);
+    process.exit(1);
+  }
+  console.error("Server error:", err);
 });

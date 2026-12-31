@@ -1,16 +1,28 @@
 const BASE = "";
 
 async function request(path, options = {}) {
-  const response = await fetch(BASE + path, {
-    credentials: "include",
-    headers: { "Content-Type": "application/json", ...(options.headers || {}) },
-    ...options,
-    body: options.body ? JSON.stringify(options.body) : undefined,
-  });
+  let response;
+  try {
+    response = await fetch(BASE + path, {
+      credentials: "include",
+      headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+      ...options,
+      body: options.body ? JSON.stringify(options.body) : undefined,
+    });
+  } catch {
+    throw new Error("Cannot reach the server. Check that the API is running and try again.");
+  }
   const text = await response.text();
   let data = null;
   try { data = text ? JSON.parse(text) : null; } catch { data = text; }
-  if (!response.ok) throw new Error((data && data.error) || response.statusText || "Request failed.");
+  if (!response.ok) {
+    const message =
+      (data && data.error) ||
+      (response.status >= 500
+        ? "The server is not responding. Check that the API server is running, then try again."
+        : response.statusText || "Request failed.");
+    throw new Error(message);
+  }
   return data;
 }
 
